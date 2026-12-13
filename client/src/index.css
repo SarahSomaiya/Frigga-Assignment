@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-primary: #0B0B0B;
+  --color-bg-secondary: #151515;
+  --color-bg-card: #1B1B1B;
+  --color-text-primary: #F4F2EB;
+  --color-text-muted: #A5A5A0;
+  --color-accent-lime: #D7FF00;
+  --color-border-hairline: #353535;
+
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #0B0B0B;
+    color: #F4F2EB;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #0B0B0B;
+    color: #F4F2EB;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Custom Editorial Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0B0B;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #353535;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A5A5A0;
+}
+
+/* Restrained editorial transitions */
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-page-enter {
+  animation: pageFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Subtle architectural grid lines for hero & canvas accents */
+.bg-editorial-grid {
+  background-image:
+    linear-gradient(to right, rgba(53, 53, 53, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(53, 53, 53, 0.22) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
